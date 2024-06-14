@@ -15,11 +15,6 @@
     <a href="https://github.com/HIRTA-HC/MOD-Medicaid"><strong>Explore the docs »</strong></a>
     <br />
     <!-- <br />
-    <a href="https://github.com/othneildrew/Best-README-Template">View Demo</a>
-    ·
-    <a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
-    ·
-    <a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a> -->
   </p>
 </div>
 
@@ -123,7 +118,7 @@ The middleware accesses rider and trip data through two APIs provided by Lyft (M
 
 #### Lyft
 
-The [Lyft Trip API](https://developer.lyft.com/v1-trip-api/reference/post_tapi-trips) provides access to ride requests made by Travelers through Access2Care (the Medicaid Broker). The process for gaining access to this API includes:
+The [Lyft Trip API](https://www.lyft.com/developers/docs/tapi/api-ref/tapi-broker-main) provides access to ride requests made by Travelers through Access2Care (the Medicaid Broker). The process for gaining access to this API includes:
 
 1. Use the [sign up](https://business.lyft.com/signup) link to create an account.
 2. Create a client ID in the [Lyft Developer Portal](https://account.lyft.com/auth/email?next=https%3A%2F%2Fwww.lyft.com%2Fdevelopers%2Fapps&v=developer-portal) that will be approved by Lyft.
