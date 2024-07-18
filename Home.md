@@ -11,10 +11,6 @@
 
   <p align="center">
     Documentation for Health Connector's MOD-Medicaid middleware product.
-    <br />
-    <a href="https://github.com/HIRTA-HC/MOD-Medicaid"><strong>Explore the docs »</strong></a>
-    <br />
-    <!-- <br />
   </p>
 </div>
 
