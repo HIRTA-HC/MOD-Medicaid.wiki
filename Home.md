@@ -58,6 +58,7 @@
 
 <div align="left">
 <!-- ABOUT THE PROJECT -->
+
 ## Product Overview
 
 <!-- [![Medicaid][medicaid-diagram](https://example.com) -->
