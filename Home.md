@@ -70,18 +70,9 @@ The Heart of Iowa Regional Transit Agency (HIRTA) was awarded a Phase 2 agreemen
 
 Health Connector is an innovative solution that will address various bottlenecks associated with transportation access to healthcare for HIRTA communities. Some of these challenges are key reasons behind missed appointments or the unacceptable level of preventive or as-needed healthcare in the HIRTA service area. 
 
-The MOD-Medicaid Middleware is an open-source middleware product developed as part of Health Connector that allows data exchange between the HIRTA's transportation management system (MOD Platform TMS) and the State of Iowa Medicaid broker system. The Medicaid broker system uses Access2Care, which provides Non-Emergency Medical Transportation (NEMT) services to Medicaid and Medicare members, allowing Medicaid-funded trips to be provided through HIRTA's Health Connector for eligible Travelers. The middleware utilizes  bi-directional APIs provided by Via in the MOD Platform TMS and the Medicaid broker through Access2Care, who’s data is accessible via an API provided by Lyft. A translation engine is used at both API end points to translate data available from the APIs to a standardized data schema, enabling the data exchange by the middleware application. 
+The MOD-Medicaid Middleware is an open-source middleware product developed as part of Health Connector that allows data exchange between the HIRTA's transportation management system (MOD Platform TMS, also referred to as the Via Operations Center (VOC)) and the State of Iowa Medicaid broker system. The Medicaid broker system uses Access2Care, which provides Non-Emergency Medical Transportation (NEMT) services to Medicaid and Medicare members, allowing Medicaid-funded trips to be provided through HIRTA's Health Connector for eligible Travelers. The middleware utilizes  bi-directional APIs provided by Via in the MOD Platform TMS and the Medicaid broker through Access2Care, who’s data is accessible via an API provided by Lyft. A translation engine is used at both API end points to translate data available from the APIs to a standardized data schema, enabling the data exchange by the middleware application.
 
-<!-- There are many great README templates available on GitHub; however, I didn't find one that really suited my needs so I created this enhanced one. I want to create a README template so amazing that it'll be the last one you ever need -- I think this is it.
-
-Here's why:
-* Your time should be focused on creating something amazing. A project that solves a problem and helps others
-* You shouldn't be doing the same tasks over and over like creating a README from scratch
-* You should implement DRY principles to the rest of your life :smile:
-
-Of course, no one template will serve all projects since your needs may be different. So I'll be adding more in the near future. You may also suggest changes by forking this repo and creating a pull request or opening an issue. Thanks to all the people have contributed to expanding this template!
-
-Use the `BLANK_README.md` to get started. -->
+Further documentation on the design of this system and deployment will continue to be published on the [USDOT's ITS4US Publications webpage](https://its.dot.gov/its4us/htm/publications.htm) as development continues. 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
