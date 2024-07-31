@@ -195,17 +195,30 @@ The process for installing and deploying the MOD-Medicaid middleware in both non
 
 1. Generate public/private keys as described under [Data Access](href="#data-access").
 2. Install required libraries:
-   ```sh
-   pip install Flask
-   pip install Flask-OAuth
-   pip install SQLAlchemy
-   pip install Waitress
-   ```
+- In a command prompt, 'cd' to the root directory of the repository, MOD-Medicaid/
+- Create a virtual environment to record library versions by running
+```sh
+py -m venv .venv
+```
+in the root of the repo (MOD-Medicaid/)
+- Run the following to activate the virtual environment. You should see (.venv) at the beginning of each line in the terminal:
+```sh
+.venv\Scripts\activate
+```
+- Run the following to upgrade the pip version:
+```sh
+py -m pip install --upgrade pip
+```
+- Run the following to install the required libraries. All of the sub dependencies for these libraries will also be downloaded:
+```sh
+py -m pip install -r requirements.txt
+```
    * All of the sub dependencies for these libraries are also required. ‘Requirements_flask.txt’ provides an easy way for an installer to quickly install all required python libraries.
-3. The entry point for the Flask application is in the root directory in the filename flask_app.py. Flask should not be directly invoked; rather a production WSGI Web Server should be utilized. Waitress is listed as an option for a production WSGI Web Server. To run the program in Waitress, issue the following command at the root of the codebase:
+3. The entry point for the Flask application is in the root directory in the filename flask_app.py. Flask should not be directly invoked; rather a production WSGI Web Server should be utilized. Waitress is listed as an option for a production WSGI Web Server. To run the program in Waitress 'cd' to the folder containing 'flask_app.py', issue the following command:
     ```sh
     waitress-serve flask_app:app
     ```
+- Open a web browser and enter 'localhost:8080' into the search bar to view the site
 4. Ensure cybersecurity measures are taken:
 * Proper authentication for the Medicaid broker via the TAPI API and OAuth2.
 * Protecting the python application execution using a reverse proxy such as Apache, Nginx, or IIS.
