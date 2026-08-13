@@ -62,13 +62,13 @@
 
 ### Focus of the Product
 
-The Heart of Iowa Regional Transit Agency (HIRTA) was awarded a Phase 2 agreement of the ITS4US Program for its proposed concept “Health Connector for the Most Vulnerable: An Inclusive Mobility Experience from Beginning to End” (Health Connector) by the United States Department of Transportation (USDOT). The goal of this project is to implement a scalable and replicable solution that enables inclusive access to non-emergency medical transportation for all underserved populations and their caregivers by resolving transportation access barriers with the use of advanced technologies
+The Heart of Iowa Regional Transit Agency (HIRTA) was awarded a Phase 2 and Phase 3 agreement of the ITS4US Program for its proposed concept “Health Connector: Bridging the Gap Between Healthcare and Transportation” (Health Connector) by the United States Department of Transportation (USDOT). The goal of this project was to implement a scalable and replicable solution that enables inclusive access to non-emergency medical transportation for all populations and their caregivers by resolving transportation access barriers with the use of advanced technologies
 
-Health Connector is an innovative solution that will address various bottlenecks associated with transportation access to healthcare for HIRTA communities. Some of these challenges are key reasons behind missed appointments or the unacceptable level of preventive or as-needed healthcare in the HIRTA service area. 
+Health Connector is an innovative solution that addresses various bottlenecks associated with transportation access to healthcare for HIRTA communities. Some of these challenges are key reasons behind missed appointments or the unacceptable level of preventive or as-needed healthcare in the HIRTA service area. 
 
-The MOD-Medicaid Middleware is an open-source middleware product developed as part of Health Connector that allows data exchange between the HIRTA's transportation management system (MOD Platform TMS, also referred to as the Via Operations Center (VOC)) and the State of Iowa Medicaid broker system. The Medicaid broker system uses Access2Care, which provides Non-Emergency Medical Transportation (NEMT) services to Medicaid and Medicare members, allowing Medicaid-funded trips to be provided through HIRTA's Health Connector for eligible Travelers. The middleware utilizes  bi-directional APIs provided by Via in the MOD Platform TMS and the Medicaid broker through Access2Care, who’s data is accessible via an API provided by Lyft. A translation engine is used at both API end points to translate data available from the APIs to a standardized data schema, enabling the data exchange by the middleware application.
+The MOD-Medicaid Middleware is an open-source middleware product developed as part of Health Connector that allows data exchange between the HIRTA's transportation management system (MOD Platform TMS, also referred to as the Via Operations Center (VOC)) and the State of Iowa Medicaid broker system. The Medicaid broker system used at the time of development was Access2Care, which provided Non-Emergency Medical Transportation (NEMT) services to Medicaid and Medicare members. Access2Care was acquired by MTM who now acts as the State of Iowa Medicaid Broker. Access2Care's APIs are no longer supported. The original middleware design utilized bi-directional APIs provided by Via in the MOD Platform TMS and the Medicaid broker through Access2Care, who’s data was accessible via an API provided by Lyft. A translation engine is used at both API end points to translate data available from the APIs to a standardized data schema, enabling the data exchange by the middleware application.
 
-Further documentation on the design of this system and deployment will continue to be published on the [USDOT's ITS4US Publications webpage](https://its.dot.gov/its4us/htm/publications.htm) as development continues. 
+Further documentation on the design of this system and deployment will continue to be published on the [USDOT's ITS4US Publications webpage](https://its.dot.gov/its4us/htm/publications.htm). This repository contains code developed while Access2Care was still operating at the State of Iowa Medicaid Broker. 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -104,14 +104,6 @@ The diagram below details the exchange of data between the TMS (provided by Via)
 
 The middleware accesses rider and trip data through two APIs provided by Lyft (Medicaid side) and Via (TMS side). Steps to access these APIs and further documentation are described below.
 
-#### Lyft
-
-The [Lyft Trip API](https://www.lyft.com/developers/docs/tapi/api-ref/tapi-broker-main) provides access to ride requests made by Travelers through Access2Care (the Medicaid Broker). The process for gaining access to this API includes:
-
-1. Use the [sign up](https://business.lyft.com/signup) link to create an account.
-2. Create a client ID in the [Lyft Developer Portal](https://account.lyft.com/auth/email?next=https%3A%2F%2Fwww.lyft.com%2Fdevelopers%2Fapps&v=developer-portal) that will be approved by Lyft.
-3. ATMS can [use client credentials OAuth flow](https://developer.lyft.com/docs/authentication#client-credentials-2-legged-flow-for-public-endpoints) to get an access token which can be used to communicate with Lyft APIs.
-
 #### Via
 
 The [ViaAPI](https://developer.ridewithvia.com/) is used to book and manage rides (the TMS) received via the middleware and originally from Lyft. The process for gaining access to this API includes:
@@ -121,164 +113,50 @@ The [ViaAPI](https://developer.ridewithvia.com/) is used to book and manage ride
 3. Provide secure URL for webhooks to receive status change updates and set up a listener port for the URL.
 4. Get access to the VOC for testing API calls and status updates.
 
-For the MOD-Medicaid middleware, connecting to either the MOD Platform TMS or the Medicaid provider requires sharing secret keys using OAuth2 standards
+## Quick navigation
 
+| Document | What it covers |
+|---|---|
+| [architecture.md](architecture.md) | System overview, component diagram, end-to-end data flows |
+| [api.md](api.md) | All API endpoints — method, path, auth, request & response schemas |
+| [data-model.md](data-model.md) | DynamoDB table schema, field types, JSON blob patterns |
+| [backend.md](backend.md) | Lambda modules, credential chain, secrets_loader key mapping |
+| [frontend.md](frontend.md) | Pages, routing, Cognito auth flow, component responsibilities, env vars |
+| [deployment.md](deployment.md) | CDK structure, multi-env strategy, versioning, deploy commands |
+| [setup.md](setup.md) | Fresh AWS setup from scratch (new developer onboarding) |
+| [via_webhook_flow.md](via_webhook_flow.md) | Via webhook architecture, status mapping, HMAC verification |
+| [via_webhook_setup.md](via_webhook_setup.md) | Operator guide: generate, store, and verify the HMAC shared key |
 
-<!-- This is an example of how to list things you need to use the software and how to install them. -->
-<!-- * npm
-  ```sh
-  npm install npm@latest -g
-  ``` -->
+---
 
-### Data Management & Storage
+## Repository layout
 
-The diagrams below show the data management and storage flows in non-AWS (Flask) and AWS based environments.
-
-<img width="424" alt="flask-medicaid" src="https://github.com/HIRTA-HC/MOD-Medicaid/assets/171157016/80f5900b-db98-4bed-9e32-9b105053e506">
-
-*Data management and storage flows using a non-AWS (Flask) environment*
-
-<img width="500" alt="AWS-Medicaid" src="https://github.com/HIRTA-HC/MOD-Medicaid/assets/171157016/2c3ce4c3-6f94-49b5-8fab-f8ff3f80005d">
-
-*Data management and storage flows in the AWS environment*
-
-<!-- ### Data Storage -->
-
-<!-- ### User Interface -->
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- USAGE EXAMPLES -->
-## Tech Stack
-
-Non-AWS Deployment:
-* Execution Environment: Python 3.12 running Flask
-* Database: Configurable for any relational database that is supported by SQLAlchemy (SQLite, MySQL, Microsoft SQL Server, Oracle) with no specific database dependencies. As built: SQLite
-* Storage: Flask: Served from internal storage
-* Authentication: Flask-Oauth2 library using OAuth2
-* API Management: Flask
-* Domain/DNS: N/A
-
-AWS Deployment:
-
-* Execution Environment: AWS Lambda running Python 3.12
-* Database: AWS DynamoDB
-* Storage: AWS S3 with AWS CloudFront CDN
-* Authentication: AWS Cognito
-* API Management: AWS API Gateway
-* Domain/DNS: AWS Route 53
-
-
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- ROADMAP -->
-## Deployment
-
-This specific deployment of the Medicaid middleware product utilizes ViaAPI for the TMS endpoints and Lyft Trip API for the Medicaid Broker endpoints. The following deployment steps have been generalized to be applicable for use with any TMS and/or Medicaid Broker.
-
-### Cloud Infrastructure
-
-The following tables describes the cloud-based environment and libraries required to deploy the Medicaid middleware product as well as the non-cloud based environment and libraries.
-
-<img width="398" alt="cloud-services" src="https://github.com/HIRTA-HC/MOD-Medicaid/assets/171157016/6543de02-e8cd-468e-a283-d1be5679b6ec">
-
-### Software Environment & Cloud Infrastructure
-
-The process for installing and deploying the MOD-Medicaid middleware in both non-AWS and AWS (cloud based) environments are described below.
-
-#### Non-AWS installation
-
-1. Generate public/private keys as described under [Data Access](href="#data-access").
-2. Install required libraries:
-- In a command prompt, 'cd' to the root directory of the repository, MOD-Medicaid/
-- Create a virtual environment to record library versions by running
-```sh
-py -m venv .venv
 ```
-in the root of the repo (MOD-Medicaid/)
-- Run the following to activate the virtual environment. You should see (.venv) at the beginning of each line in the terminal:
-```sh
-.venv\Scripts\activate
+MOD-Medicaid/
+├── app.py                          CDK app entry point
+├── config/                         Per-environment CDK config (gitignored — use *.sample.py)
+├── health_connector_cdk/           CDK stack definition
+├── lambda/                         Lambda function code
+│   ├── health_connector.py         API handler entry point
+│   ├── secrets_loader.py           Credentials from Secrets Manager
+│   └── mod_medicaid/               Business logic modules
+├── middleware/                     React frontend (Vite)
+│   └── src/
+│       ├── auth/                   Cognito auth context + fetch hook
+│       ├── components/             Shared UI components
+│       └── pages/                  Page components
+├── documentation/                  ← you are here
+├── deploy_frontend.ps1             Build + S3 sync + CloudFront invalidation
+├── requirements.txt                Python CDK dependencies
+└── .gitignore
 ```
-- Run the following to upgrade the pip version:
-```sh
-py -m pip install --upgrade pip
-```
-- Run the following to install the required libraries. All of the sub dependencies for these libraries will also be downloaded:
-```sh
-py -m pip install -r requirements.txt
-```
-   * All of the sub dependencies for these libraries are also required. ‘Requirements_flask.txt’ provides an easy way for an installer to quickly install all required python libraries.
-3. The entry point for the Flask application is in the root directory in the filename flask_app.py. Flask should not be directly invoked; rather a production WSGI Web Server should be utilized. Waitress is listed as an option for a production WSGI Web Server. To run the program in Waitress 'cd' to the folder containing 'flask_app.py', issue the following command:
-    ```sh
-    waitress-serve flask_app:app
-    ```
-- Open a web browser and enter 'localhost:8080' into the search bar to view the site
-4. Ensure cybersecurity measures are taken:
-* Proper authentication for the Medicaid broker via the TAPI API and OAuth2.
-* Protecting the python application execution using a reverse proxy such as Apache, Nginx, or IIS.
-* Protecting files against unauthorized writes from webserver users.
-* Not executing the web server as root or with any elevated permissions.
-5. Note: Python expects to read/write into one file: mod_db_v1.db. The middleware uses SQLite, which is performant for the purpose of this project and with a sizable participant size. Modifications could be made to the code to use an existing database. SQLAlchemy supports common databases such as:
-* Microsoft SQL Server
-* Oracle
-* Postgres
 
-#### AWS Installation
+---
 
-1. Using the included AWS Cloud Development Kit (CDK) framework, please refer to [AWS CDK](https://aws.amazon.com/cdk/) for the latest instructions. These middleware products were built using the AWS CDK v2. The following resources are required to proceed with installation:
-* AWS Account
-* AWS CDK CLI and authentication setup on the machine to execute to AWS CDK commands.
-2. Refer to AWS documentation for the latest information on how to setup your computer to interact with your AWS account.
-3. To build the AWS environment, navigate to your code directory and execute:
-    ```sh
-    cdk synth
-    cdk deploy app
-    ```
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Key concepts for new developers
 
-
-
-
-
-<!-- LICENSE -->
-<!-- ## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
- --> 
-
-
-<!-- CONTACT -->
-## Reference Links
-
-HIRTA ITS4US: [https://www.ridehirta.com/its4us](https://www.ridehirta.com/its4us)
-
-Health Connector Site: [https://www.transithealthconnector.org](https://www.transithealthconnector.org)
-
-USDOT ITS4US: [https://www.its.dot.gov/its4us/index.htm](https://www.its.dot.gov/its4us/index.htm)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[medicaid-diagram]: images/Medicaid.png
-[Flask-medicaid]: images/Flask-medicaid.png
-[aws-medicaid-diagram]: images/AWS-Medicaid
-[cloud-services-diagram]: images/cloud-services.png
-[python.org]: https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54
-[python-url]: https://www.python.org/
-[aws.amazon.com]: https://img.shields.io/badge/AWS-232F32?style=for-the-badge&logo=AmazonAWS&logoColor=white
-[aws-url]: https://aws.amazon.com/
-[aws.amazon.com/pm/dynamodb]: https://miro.medium.com/v2/resize:fit:655/1*bjd-Db1gbvIyxcJ8-D1AmA.png
-[awsdynamo-url]: https://aws.amazon.com/pm/dynamodb/?gclid=Cj0KCQjw9vqyBhCKARIsAIIcLMFxxPZqEdK938GEeLSrt1DDbhlsak3TGhg7Ysf5AqGRH9Lnw6C5MX0aAmt5EALw_wcB&trk=390f2f77-1064-4521-bd83-27d9213b65c9&sc_channel=ps&ef_id=Cj0KCQjw9vqyBhCKARIsAIIcLMFxxPZqEdK938GEeLSrt1DDbhlsak3TGhg7Ysf5AqGRH9Lnw6C5MX0aAmt5EALw_wcB:G:s&s_kwcid=AL!4422!3!651751060005!p!!g!!dynamo%20storage!19852662209!145019198377
-
-</div>
-
+- **Single Lambda, multiple endpoints** — `health_connector.py` handles all routes by switching on `event['requestContext']['resourcePath']`.
+- **CloudFront is the single entry point** — all API paths (`/demo_ingestion`, `/tms_settings`, `/dashboard`, `/via_webhook`) are CloudFront behaviors that proxy to API Gateway. The React app never makes cross-origin requests.
+- **Credentials live in Secrets Manager** — `secrets_loader.get_credentials()` is the single source of truth for all Via and Lyft credentials. The TMS Settings page in the UI can update them at runtime.
+- **`tms_*` → `via_*` key mapping** — Secrets Manager stores keys with `tms_*` prefix (set via the TMS Settings UI). `secrets_loader.py` remaps them to `via_*` names for backward compatibility with internal modules. See [backend.md](backend.md#credential-chain).
+- **No CORS** — because all calls go through CloudFront, there are no cross-origin issues. `VITE_API_BASE_URL` in `.env` is a fallback only; in production all API calls use relative URLs.
