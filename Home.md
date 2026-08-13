@@ -14,44 +14,6 @@
   </p>
 </div>
 
-
-
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">Product Overview</a>
-      <ul>
-        <li><a href="#focus-of-the-product">Focus of the Product</a></li>
-        <li><a href="#dev-community">Dev Community</a></li>
-        <li><a href="#stakeholders">Project Stakeholders</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#product-design">Product Design</a>
-      <ul>
-        <li><a href="#data-access">Data Access</a></li>
-        <li><a href="#data-management">Data Management</a></li>
-        <li><a href="#data-storage">Data Storage</a></li>
-        <li><a href="#user-interface">User Interface</a></li>
-      </ul>
-    </li>
-    <li><a href="#tech-stack">Tech Stack</a></li>
-    <li><a href="#deployment">Deployment</a></li>
-      <ul>
-        <li><a href="#hardware">Hardware</a></li>
-        <li><a href="#cloud-infrastructure">Cloud Infrastructure</a></li>
-        <li><a href="#software-environment">Software Environment</a></li>
-      </ul>
-    <!-- <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li> -->
-    <li><a href="#reference-links">Reference Links</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
-
-
 <div align="left">
 <!-- ABOUT THE PROJECT -->
 
